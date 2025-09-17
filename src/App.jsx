@@ -1,15 +1,16 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 
 const App = () => {
-  // Store numbers in a Set instead of an array
-  const [numbers] = useState(new Set([2, 4, 6, 8, 10, 12, 14, 16, 18, 20]));
+  const [numbers] = useState([2, 4, 6, 8, 10, 12, 14, 16, 18, 20]);
   const [searchValue, setSearchValue] = useState("");
   const [found, setFound] = useState(false);
 
+  // Preprocess into a Set once (O(n))
+  const numberSet = useMemo(() => new Set(numbers), [numbers]);
+
   const handleSearch = () => {
-    const value = parseInt(searchValue, 10);
-    // Set.has() runs in O(n)
-    setFound(numbers.has(value));
+    setFound(numberSet.has(parseInt(searchValue)));
+    console.log(searchValue);
   };
 
   return (
